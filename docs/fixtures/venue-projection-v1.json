@@ -1,0 +1,142 @@
+{
+  "fixtureVersion": 1,
+  "schemaVersion": 1,
+  "policyVersion": "attribution-policy-v1",
+  "note": "Strictly fictional synthetic fixtures for proposed VenueProjectionPageV1 (LootTown#4). Not a live DevLoot response.",
+  "scenarios": [
+    {
+      "id": "shared-repos-and-overlapping-sha",
+      "now": "2026-12-14T12:00:00.000Z",
+      "syncGeneration": 4,
+      "community": { "id": 9101, "name": "Fixture Harbor Collective" },
+      "repositories": [
+        { "id": 9501, "slug": "fixture-org/harbor-core", "visibility": "public", "syncStatus": "complete", "lastSyncedAt": "2026-12-14T11:00:00.000Z" },
+        { "id": 9502, "slug": "fixture-org/harbor-fork", "visibility": "public", "syncStatus": "complete", "lastSyncedAt": "2026-12-14T11:30:00.000Z" }
+      ],
+      "commits": [
+        { "repositoryId": 9501, "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "committedAt": "2026-11-01T10:00:00.000Z", "author": { "githubId": 991001, "handle": "fixture-ada", "accountType": "User" }, "coAuthors": [] },
+        { "repositoryId": 9502, "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "committedAt": "2026-11-01T10:00:00.000Z", "author": { "githubId": 991001, "handle": "fixture-ada", "accountType": "User" }, "coAuthors": [] },
+        { "repositoryId": 9502, "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "committedAt": "2026-11-05T10:00:00.000Z", "author": { "githubId": 991001, "handle": "fixture-ada", "accountType": "User" }, "coAuthors": [{ "githubId": 991002, "handle": "fixture-ben", "accountType": "User" }] }
+      ],
+      "expectedState": "complete",
+      "expectedComplete": true,
+      "expectedPeople": [
+        { "githubId": 991001, "handle": "fixture-ada", "communityCommitCount": 2, "eligible": true },
+        { "githubId": 991002, "handle": "fixture-ben", "communityCommitCount": 1, "eligible": true }
+      ]
+    },
+    {
+      "id": "bot-ghost-and-unlinked-authors",
+      "now": "2026-12-14T12:00:00.000Z",
+      "syncGeneration": 2,
+      "community": { "id": 9102, "name": "Fixture Foundry Guild" },
+      "repositories": [
+        { "id": 9510, "slug": "fixture-org/foundry", "visibility": "public", "syncStatus": "complete", "lastSyncedAt": "2026-12-14T11:45:00.000Z" }
+      ],
+      "commits": [
+        { "repositoryId": 9510, "sha": "1111111111111111111111111111111111111111", "committedAt": "2026-12-01T10:00:00.000Z", "author": { "githubId": 991010, "handle": "fixture-claire", "accountType": "User" }, "coAuthors": [] },
+        { "repositoryId": 9510, "sha": "2222222222222222222222222222222222222222", "committedAt": "2026-12-02T10:00:00.000Z", "author": { "githubId": 991099, "handle": "fixture-ci[bot]", "accountType": "Bot" }, "coAuthors": [] },
+        { "repositoryId": 9510, "sha": "3333333333333333333333333333333333333333", "committedAt": "2026-12-03T10:00:00.000Z", "author": { "githubId": 10137, "handle": "ghost", "accountType": "User" }, "coAuthors": [] },
+        { "repositoryId": 9510, "sha": "4444444444444444444444444444444444444444", "committedAt": "2026-12-04T10:00:00.000Z", "author": { "githubId": null, "handle": null, "accountType": "Unknown" }, "coAuthors": [] }
+      ],
+      "expectedState": "complete",
+      "expectedComplete": true,
+      "expectedPeople": [
+        { "githubId": 10137, "handle": "ghost", "communityCommitCount": 1, "eligible": false },
+        { "githubId": 991010, "handle": "fixture-claire", "communityCommitCount": 1, "eligible": true },
+        { "githubId": 991099, "handle": "fixture-ci[bot]", "communityCommitCount": 1, "eligible": false }
+      ]
+    },
+    {
+      "id": "empty-community",
+      "now": "2026-12-14T12:00:00.000Z",
+      "syncGeneration": 1,
+      "community": { "id": 9103, "name": "Fixture Quiet Plaza" },
+      "repositories": [],
+      "commits": [],
+      "expectedState": "empty",
+      "expectedComplete": false,
+      "expectedPeople": []
+    },
+    {
+      "id": "partial-sync-returns-null-counts",
+      "now": "2026-12-14T12:00:00.000Z",
+      "syncGeneration": 3,
+      "community": { "id": 9104, "name": "Fixture Loom Commons" },
+      "repositories": [
+        { "id": 9520, "slug": "fixture-org/loom-a", "visibility": "public", "syncStatus": "complete", "lastSyncedAt": "2026-12-14T11:00:00.000Z" },
+        { "id": 9521, "slug": "fixture-org/loom-b", "visibility": "public", "syncStatus": "partial", "lastSyncedAt": null }
+      ],
+      "commits": [
+        { "repositoryId": 9520, "sha": "cccccccccccccccccccccccccccccccccccccccc", "committedAt": "2026-12-05T10:00:00.000Z", "author": { "githubId": 991020, "handle": "fixture-dev", "accountType": "User" }, "coAuthors": [] }
+      ],
+      "expectedState": "partial",
+      "expectedComplete": false,
+      "expectedPeople": [
+        { "githubId": 991020, "handle": "fixture-dev", "communityCommitCount": null, "eligible": true }
+      ]
+    },
+    {
+      "id": "stale-sync-returns-null-counts",
+      "now": "2026-12-14T12:00:00.000Z",
+      "syncGeneration": 2,
+      "community": { "id": 9105, "name": "Fixture Quarry Works" },
+      "repositories": [
+        { "id": 9530, "slug": "fixture-org/quarry", "visibility": "public", "syncStatus": "complete", "lastSyncedAt": "2026-12-10T09:00:00.000Z" }
+      ],
+      "commits": [
+        { "repositoryId": 9530, "sha": "dddddddddddddddddddddddddddddddddddddddd", "committedAt": "2026-12-01T09:00:00.000Z", "author": { "githubId": 991030, "handle": "fixture-eva", "accountType": "User" }, "coAuthors": [] }
+      ],
+      "expectedState": "stale",
+      "expectedComplete": false,
+      "expectedPeople": [
+        { "githubId": 991030, "handle": "fixture-eva", "communityCommitCount": null, "eligible": true }
+      ]
+    },
+    {
+      "id": "provider-error-state",
+      "now": "2026-12-14T12:00:00.000Z",
+      "syncGeneration": 5,
+      "community": { "id": 9106, "name": "Fixture Relay Yard" },
+      "repositories": [
+        { "id": 9540, "slug": "fixture-org/relay", "visibility": "public", "syncStatus": "error", "lastSyncedAt": "2026-12-14T11:20:00.000Z" }
+      ],
+      "commits": [
+        { "repositoryId": 9540, "sha": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee", "committedAt": "2026-12-02T09:00:00.000Z", "author": { "githubId": 991040, "handle": "fixture-finn", "accountType": "User" }, "coAuthors": [] }
+      ],
+      "expectedState": "error",
+      "expectedComplete": false,
+      "expectedPeople": [
+        { "githubId": 991040, "handle": "fixture-finn", "communityCommitCount": null, "eligible": true }
+      ]
+    },
+    {
+      "id": "ten-linked-repositories-at-cap",
+      "now": "2026-12-14T12:00:00.000Z",
+      "syncGeneration": 7,
+      "community": { "id": 9107, "name": "Fixture Ten-Repo Alliance" },
+      "repositories": [
+        { "id": 9601, "slug": "fixture-org/r1", "visibility": "public", "syncStatus": "complete", "lastSyncedAt": "2026-12-14T11:00:00.000Z" },
+        { "id": 9602, "slug": "fixture-org/r2", "visibility": "public", "syncStatus": "complete", "lastSyncedAt": "2026-12-14T11:01:00.000Z" },
+        { "id": 9603, "slug": "fixture-org/r3", "visibility": "public", "syncStatus": "complete", "lastSyncedAt": "2026-12-14T11:02:00.000Z" },
+        { "id": 9604, "slug": "fixture-org/r4", "visibility": "public", "syncStatus": "complete", "lastSyncedAt": "2026-12-14T11:03:00.000Z" },
+        { "id": 9605, "slug": "fixture-org/r5", "visibility": "public", "syncStatus": "complete", "lastSyncedAt": "2026-12-14T11:04:00.000Z" },
+        { "id": 9606, "slug": "fixture-org/r6", "visibility": "public", "syncStatus": "complete", "lastSyncedAt": "2026-12-14T11:05:00.000Z" },
+        { "id": 9607, "slug": "fixture-org/r7", "visibility": "public", "syncStatus": "complete", "lastSyncedAt": "2026-12-14T11:06:00.000Z" },
+        { "id": 9608, "slug": "fixture-org/r8", "visibility": "public", "syncStatus": "complete", "lastSyncedAt": "2026-12-14T11:07:00.000Z" },
+        { "id": 9609, "slug": "fixture-org/r9", "visibility": "public", "syncStatus": "complete", "lastSyncedAt": "2026-12-14T11:08:00.000Z" },
+        { "id": 9610, "slug": "fixture-org/r10", "visibility": "public", "syncStatus": "complete", "lastSyncedAt": "2026-12-14T11:09:00.000Z" }
+      ],
+      "commits": [
+        { "repositoryId": 9601, "sha": "f000000000000000000000000000000000000001", "committedAt": "2026-12-01T10:00:00.000Z", "author": { "githubId": 991050, "handle": "fixture-gina", "accountType": "User" }, "coAuthors": [] },
+        { "repositoryId": 9610, "sha": "f000000000000000000000000000000000000001", "committedAt": "2026-12-01T10:00:00.000Z", "author": { "githubId": 991050, "handle": "fixture-gina", "accountType": "User" }, "coAuthors": [] },
+        { "repositoryId": 9610, "sha": "f000000000000000000000000000000000000002", "committedAt": "2026-12-02T10:00:00.000Z", "author": { "githubId": 991050, "handle": "fixture-gina", "accountType": "User" }, "coAuthors": [] }
+      ],
+      "expectedState": "complete",
+      "expectedComplete": true,
+      "expectedPeople": [
+        { "githubId": 991050, "handle": "fixture-gina", "communityCommitCount": 2, "eligible": true }
+      ]
+    }
+  ]
+}
