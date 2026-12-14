@@ -1,0 +1,262 @@
+{
+  "fixtureVersion": 1,
+  "policyVersion": "attribution-policy-v1",
+  "note": "Strictly fictional synthetic cross-repository test fixtures for LootTown#3. Never resolve IDs, handles, or repositories against GitHub or DevLoot.",
+  "scenarios": [
+    {
+      "id": "shared-contributor-overlapping-sha-and-rename",
+      "description": "Shared contributor across two linked repos with overlapping fork/mirror SHA and a GitHub handle rename collapses to one community identity and one counted SHA per unique commit.",
+      "now": "2026-12-14T12:00:00.000Z",
+      "community": { "id": 9001, "name": "Fixture Harbor Collective" },
+      "repositories": [
+        {
+          "id": 9101,
+          "slug": "fixture-org/harbor-core",
+          "visibility": "public",
+          "syncStatus": "complete",
+          "lastSyncedAt": "2026-12-14T10:00:00.000Z"
+        },
+        {
+          "id": 9102,
+          "slug": "fixture-org/harbor-mirror",
+          "visibility": "public",
+          "syncStatus": "complete",
+          "lastSyncedAt": "2026-12-14T11:00:00.000Z"
+        }
+      ],
+      "commits": [
+        {
+          "repositoryId": 9101,
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "committedAt": "2026-10-01T08:00:00.000Z",
+          "author": { "githubId": 990001, "handle": "fixture-alice-old", "accountType": "User" },
+          "coAuthors": []
+        },
+        {
+          "repositoryId": 9102,
+          "sha": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "committedAt": "2026-10-01T08:00:00.000Z",
+          "author": { "githubId": 990001, "handle": "fixture-alice-old", "accountType": "User" },
+          "coAuthors": []
+        },
+        {
+          "repositoryId": 9102,
+          "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "committedAt": "2026-11-15T09:30:00.000Z",
+          "author": { "githubId": 990001, "handle": "fixture-alice-renamed", "accountType": "User" },
+          "coAuthors": []
+        }
+      ],
+      "expected": {
+        "coverageState": "complete",
+        "complete": true,
+        "people": [
+          {
+            "githubId": 990001,
+            "handle": "fixture-alice-renamed",
+            "communityCommitCount": 2,
+            "eligible": true
+          }
+        ],
+        "unlinkedCommitCount": 0,
+        "unlinkedCoAuthorCount": 0,
+        "uncertainBotIds": []
+      }
+    },
+    {
+      "id": "bots-ghost-unlinked-and-coauthors",
+      "description": "Excludes Bot accounts, [bot] handles, and GitHub ghost (10137); attributes resolved co-authors once per SHA; tracks unlinked authors/co-authors and heuristic bot uncertainty explicitly.",
+      "now": "2026-12-14T12:00:00.000Z",
+      "community": { "id": 9002, "name": "Fixture Foundry Guild" },
+      "repositories": [
+        {
+          "id": 9201,
+          "slug": "fixture-org/foundry-app",
+          "visibility": "public",
+          "syncStatus": "complete",
+          "lastSyncedAt": "2026-12-14T11:30:00.000Z"
+        }
+      ],
+      "commits": [
+        {
+          "repositoryId": 9201,
+          "sha": "1111111111111111111111111111111111111111",
+          "committedAt": "2026-12-01T10:00:00.000Z",
+          "author": { "githubId": 990002, "handle": "fixture-bob", "accountType": "User" },
+          "coAuthors": [
+            { "githubId": 990002, "handle": "fixture-bob", "accountType": "User" },
+            { "githubId": 990003, "handle": "fixture-carol", "accountType": "User" },
+            { "githubId": null, "handle": null, "accountType": "Unknown" }
+          ]
+        },
+        {
+          "repositoryId": 9201,
+          "sha": "2222222222222222222222222222222222222222",
+          "committedAt": "2026-12-02T10:00:00.000Z",
+          "author": { "githubId": 990099, "handle": "fixture-deps[bot]", "accountType": "Bot" },
+          "coAuthors": []
+        },
+        {
+          "repositoryId": 9201,
+          "sha": "3333333333333333333333333333333333333333",
+          "committedAt": "2026-12-03T10:00:00.000Z",
+          "author": { "githubId": 10137, "handle": "ghost", "accountType": "User" },
+          "coAuthors": []
+        },
+        {
+          "repositoryId": 9201,
+          "sha": "4444444444444444444444444444444444444444",
+          "committedAt": "2026-12-04T10:00:00.000Z",
+          "author": { "githubId": null, "handle": null, "accountType": "Unknown" },
+          "coAuthors": []
+        },
+        {
+          "repositoryId": 9201,
+          "sha": "5555555555555555555555555555555555555555",
+          "committedAt": "2026-12-05T10:00:00.000Z",
+          "author": { "githubId": 990004, "handle": "fixture-release-bot", "accountType": "User" },
+          "coAuthors": []
+        }
+      ],
+      "expected": {
+        "coverageState": "complete",
+        "complete": true,
+        "people": [
+          { "githubId": 10137, "handle": "ghost", "communityCommitCount": 1, "eligible": false },
+          { "githubId": 990002, "handle": "fixture-bob", "communityCommitCount": 1, "eligible": true },
+          { "githubId": 990003, "handle": "fixture-carol", "communityCommitCount": 1, "eligible": true },
+          { "githubId": 990004, "handle": "fixture-release-bot", "communityCommitCount": 1, "eligible": true },
+          { "githubId": 990099, "handle": "fixture-deps[bot]", "communityCommitCount": 1, "eligible": false }
+        ],
+        "unlinkedCommitCount": 1,
+        "unlinkedCoAuthorCount": 1,
+        "uncertainBotIds": [990004]
+      }
+    },
+    {
+      "id": "partial-repo-sync-forces-null-counts",
+      "description": "When one linked repository is still syncing or truncated, coverage is partial and all commit counts must be null, never zero.",
+      "now": "2026-12-14T12:00:00.000Z",
+      "community": { "id": 9003, "name": "Fixture Loom Commons" },
+      "repositories": [
+        {
+          "id": 9301,
+          "slug": "fixture-org/loom-web",
+          "visibility": "public",
+          "syncStatus": "complete",
+          "lastSyncedAt": "2026-12-14T11:00:00.000Z"
+        },
+        {
+          "id": 9302,
+          "slug": "fixture-org/loom-api",
+          "visibility": "public",
+          "syncStatus": "partial",
+          "lastSyncedAt": null
+        }
+      ],
+      "commits": [
+        {
+          "repositoryId": 9301,
+          "sha": "cccccccccccccccccccccccccccccccccccccccc",
+          "committedAt": "2026-12-10T10:00:00.000Z",
+          "author": { "githubId": 990010, "handle": "fixture-dana", "accountType": "User" },
+          "coAuthors": []
+        }
+      ],
+      "expected": {
+        "coverageState": "partial",
+        "complete": false,
+        "people": [
+          { "githubId": 990010, "handle": "fixture-dana", "communityCommitCount": null, "eligible": true }
+        ],
+        "unlinkedCommitCount": 0,
+        "unlinkedCoAuthorCount": 0,
+        "uncertainBotIds": []
+      }
+    },
+    {
+      "id": "stale-sync-beyond-ttl",
+      "description": "A previously complete sync older than 24h is marked stale with complete=false and nullable commit counts.",
+      "now": "2026-12-14T12:00:00.000Z",
+      "community": { "id": 9004, "name": "Fixture Quarry Collective" },
+      "repositories": [
+        {
+          "id": 9401,
+          "slug": "fixture-org/quarry-cli",
+          "visibility": "public",
+          "syncStatus": "complete",
+          "lastSyncedAt": "2026-12-12T08:00:00.000Z"
+        }
+      ],
+      "commits": [
+        {
+          "repositoryId": 9401,
+          "sha": "dddddddddddddddddddddddddddddddddddddddd",
+          "committedAt": "2026-12-01T08:00:00.000Z",
+          "author": { "githubId": 990011, "handle": "fixture-eli", "accountType": "User" },
+          "coAuthors": []
+        }
+      ],
+      "expected": {
+        "coverageState": "stale",
+        "complete": false,
+        "people": [
+          { "githubId": 990011, "handle": "fixture-eli", "communityCommitCount": null, "eligible": true }
+        ],
+        "unlinkedCommitCount": 0,
+        "unlinkedCoAuthorCount": 0,
+        "uncertainBotIds": []
+      }
+    },
+    {
+      "id": "empty-repository-set-is-not-vacuously-complete",
+      "description": "A community with zero linked repositories must never report coverage.complete=true or infer zero participation.",
+      "now": "2026-12-14T12:00:00.000Z",
+      "community": { "id": 9005, "name": "Fixture Empty Plaza" },
+      "repositories": [],
+      "commits": [],
+      "expected": {
+        "coverageState": "partial",
+        "complete": false,
+        "people": [],
+        "unlinkedCommitCount": 0,
+        "unlinkedCoAuthorCount": 0,
+        "uncertainBotIds": []
+      }
+    },
+    {
+      "id": "provider-error-forces-error-state",
+      "description": "A repository sync error produces coverageState=error, complete=false, and null commit counts.",
+      "now": "2026-12-14T12:00:00.000Z",
+      "community": { "id": 9006, "name": "Fixture Relay Works" },
+      "repositories": [
+        {
+          "id": 9601,
+          "slug": "fixture-org/relay-node",
+          "visibility": "public",
+          "syncStatus": "error",
+          "lastSyncedAt": "2026-12-14T11:50:00.000Z"
+        }
+      ],
+      "commits": [
+        {
+          "repositoryId": 9601,
+          "sha": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "committedAt": "2026-12-11T08:00:00.000Z",
+          "author": { "githubId": 990012, "handle": "fixture-fay", "accountType": "User" },
+          "coAuthors": []
+        }
+      ],
+      "expected": {
+        "coverageState": "error",
+        "complete": false,
+        "people": [
+          { "githubId": 990012, "handle": "fixture-fay", "communityCommitCount": null, "eligible": true }
+        ],
+        "unlinkedCommitCount": 0,
+        "unlinkedCoAuthorCount": 0,
+        "uncertainBotIds": []
+      }
+    }
+  ]
+}
