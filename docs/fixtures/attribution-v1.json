@@ -1,0 +1,376 @@
+{
+  "fixtureVersion": 1,
+  "policyVersion": "attribution-v1",
+  "synthetic": true,
+  "cases": [
+    {
+      "name": "a SHA shared by two linked repositories counts once per person",
+      "input": {
+        "now": "2026-01-10T00:00:00.000Z",
+        "linkedRepositoryIds": [21, 22],
+        "automationAccountIds": [],
+        "repositories": [
+          { "id": 21, "scan": "complete", "scannedAt": "2026-01-09T12:00:00.000Z", "commits": [
+            {"sha": "0000000000000000000000000000000000000001", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}]},
+            {"sha": "0000000000000000000000000000000000000002", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}]}
+          ] },
+          { "id": 22, "scan": "complete", "scannedAt": "2026-01-09T12:00:00.000Z", "commits": [
+            {"sha": "0000000000000000000000000000000000000001", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}]},
+            {"sha": "0000000000000000000000000000000000000003", "authors": [{"githubId": 90002, "login": "fictional-bo", "accountType": "User"}]}
+          ] }
+        ],
+        "earnedTiers": []
+      },
+      "expected": {
+        "status": "complete",
+        "people": [
+          {"githubId": 90001, "handle": "fictional-ada", "communityCommitCount": 2, "earnedTier": "base"},
+          {"githubId": 90002, "handle": "fictional-bo", "communityCommitCount": 1, "earnedTier": "base"}
+        ],
+        "unresolvedAttributions": 0
+      }
+    },
+    {
+      "name": "each resolved co-author is credited for the same SHA",
+      "input": {
+        "now": "2026-01-10T00:00:00.000Z",
+        "linkedRepositoryIds": [21],
+        "automationAccountIds": [],
+        "repositories": [
+          { "id": 21, "scan": "complete", "scannedAt": "2026-01-09T12:00:00.000Z", "commits": [
+            {"sha": "0000000000000000000000000000000000000001", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}, {"githubId": 90002, "login": "fictional-bo", "accountType": "User"}]}
+          ] }
+        ],
+        "earnedTiers": []
+      },
+      "expected": {
+        "status": "complete",
+        "people": [
+          {"githubId": 90001, "handle": "fictional-ada", "communityCommitCount": 1, "earnedTier": "base"},
+          {"githubId": 90002, "handle": "fictional-bo", "communityCommitCount": 1, "earnedTier": "base"}
+        ],
+        "unresolvedAttributions": 0
+      }
+    },
+    {
+      "name": "an unresolved co-author does not hide the resolved author",
+      "input": {
+        "now": "2026-01-10T00:00:00.000Z",
+        "linkedRepositoryIds": [21],
+        "automationAccountIds": [],
+        "repositories": [
+          { "id": 21, "scan": "complete", "scannedAt": "2026-01-09T12:00:00.000Z", "commits": [
+            {"sha": "0000000000000000000000000000000000000001", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}, null]},
+            {"sha": "0000000000000000000000000000000000000002", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}]}
+          ] }
+        ],
+        "earnedTiers": []
+      },
+      "expected": {
+        "status": "complete",
+        "people": [
+          {"githubId": 90001, "handle": "fictional-ada", "communityCommitCount": 2, "earnedTier": "base"}
+        ],
+        "unresolvedAttributions": 1
+      }
+    },
+    {
+      "name": "an unresolved attribution on a shared SHA is reported once",
+      "input": {
+        "now": "2026-01-10T00:00:00.000Z",
+        "linkedRepositoryIds": [21, 22],
+        "automationAccountIds": [],
+        "repositories": [
+          { "id": 21, "scan": "complete", "scannedAt": "2026-01-09T12:00:00.000Z", "commits": [
+            {"sha": "0000000000000000000000000000000000000001", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}, null]}
+          ] },
+          { "id": 22, "scan": "complete", "scannedAt": "2026-01-09T12:00:00.000Z", "commits": [
+            {"sha": "0000000000000000000000000000000000000001", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}, null]}
+          ] }
+        ],
+        "earnedTiers": []
+      },
+      "expected": {
+        "status": "complete",
+        "people": [
+          {"githubId": 90001, "handle": "fictional-ada", "communityCommitCount": 1, "earnedTier": "base"}
+        ],
+        "unresolvedAttributions": 1
+      }
+    },
+    {
+      "name": "an unlinked repository leaves the total but not the earned tier",
+      "input": {
+        "now": "2026-01-10T00:00:00.000Z",
+        "linkedRepositoryIds": [21],
+        "automationAccountIds": [],
+        "repositories": [
+          { "id": 21, "scan": "complete", "scannedAt": "2026-01-09T12:00:00.000Z", "commits": [
+            {"sha": "0000000000000000000000000000000000000001", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}]}
+          ] },
+          { "id": 22, "scan": "complete", "scannedAt": "2026-01-09T12:00:00.000Z", "commits": [
+            {"sha": "0000000000000000000000000000000000000002", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}]},
+            {"sha": "0000000000000000000000000000000000000003", "authors": [{"githubId": 90002, "login": "fictional-bo", "accountType": "User"}]}
+          ] }
+        ],
+        "earnedTiers": [{"githubId": 90001, "tier": "accessory"}, {"githubId": 90002, "tier": "base"}]
+      },
+      "expected": {
+        "status": "complete",
+        "people": [
+          {"githubId": 90001, "handle": "fictional-ada", "communityCommitCount": 1, "earnedTier": "accessory"}
+        ],
+        "unresolvedAttributions": 0
+      }
+    },
+    {
+      "name": "a bot account is excluded even though it has a stable ID",
+      "input": {
+        "now": "2026-01-10T00:00:00.000Z",
+        "linkedRepositoryIds": [21],
+        "automationAccountIds": [],
+        "repositories": [
+          { "id": 21, "scan": "complete", "scannedAt": "2026-01-09T12:00:00.000Z", "commits": [
+            {"sha": "0000000000000000000000000000000000000001", "authors": [{"githubId": 90009, "login": "fictional-ci[bot]", "accountType": "Bot"}]},
+            {"sha": "0000000000000000000000000000000000000002", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}, {"githubId": 90009, "login": "fictional-ci[bot]", "accountType": "Bot"}]}
+          ] }
+        ],
+        "earnedTiers": []
+      },
+      "expected": {
+        "status": "complete",
+        "people": [
+          {"githubId": 90001, "handle": "fictional-ada", "communityCommitCount": 1, "earnedTier": "base"}
+        ],
+        "unresolvedAttributions": 0
+      }
+    },
+    {
+      "name": "a bot without the [bot] suffix is excluded by its account type",
+      "input": {
+        "now": "2026-01-10T00:00:00.000Z",
+        "linkedRepositoryIds": [21],
+        "automationAccountIds": [],
+        "repositories": [
+          { "id": 21, "scan": "complete", "scannedAt": "2026-01-09T12:00:00.000Z", "commits": [
+            {"sha": "0000000000000000000000000000000000000001", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}, {"githubId": 90010, "login": "fictional-assistant", "accountType": "Bot"}]},
+            {"sha": "0000000000000000000000000000000000000002", "authors": [{"githubId": 90010, "login": "fictional-assistant", "accountType": "Bot"}]}
+          ] }
+        ],
+        "earnedTiers": []
+      },
+      "expected": {
+        "status": "complete",
+        "people": [
+          {"githubId": 90001, "handle": "fictional-ada", "communityCommitCount": 1, "earnedTier": "base"}
+        ],
+        "unresolvedAttributions": 0
+      }
+    },
+    {
+      "name": "a listed automation account is excluded although GitHub calls it a user",
+      "input": {
+        "now": "2026-01-10T00:00:00.000Z",
+        "linkedRepositoryIds": [21],
+        "automationAccountIds": [90011],
+        "repositories": [
+          { "id": 21, "scan": "complete", "scannedAt": "2026-01-09T12:00:00.000Z", "commits": [
+            {"sha": "0000000000000000000000000000000000000001", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}, {"githubId": 90011, "login": "fictional-agent", "accountType": "User"}]},
+            {"sha": "0000000000000000000000000000000000000002", "authors": [{"githubId": 90011, "login": "fictional-agent", "accountType": "User"}]}
+          ] }
+        ],
+        "earnedTiers": []
+      },
+      "expected": {
+        "status": "complete",
+        "people": [
+          {"githubId": 90001, "handle": "fictional-ada", "communityCommitCount": 1, "earnedTier": "base"}
+        ],
+        "unresolvedAttributions": 0
+      }
+    },
+    {
+      "name": "a renamed account stays one person with the latest handle",
+      "input": {
+        "now": "2026-01-10T00:00:00.000Z",
+        "linkedRepositoryIds": [21, 22],
+        "automationAccountIds": [],
+        "repositories": [
+          { "id": 21, "scan": "complete", "scannedAt": "2026-01-09T06:00:00.000Z", "commits": [
+            {"sha": "0000000000000000000000000000000000000001", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}]}
+          ] },
+          { "id": 22, "scan": "complete", "scannedAt": "2026-01-09T12:00:00.000Z", "commits": [
+            {"sha": "0000000000000000000000000000000000000002", "authors": [{"githubId": 90001, "login": "fictional-ada-renamed", "accountType": "User"}]}
+          ] }
+        ],
+        "earnedTiers": []
+      },
+      "expected": {
+        "status": "complete",
+        "people": [
+          {"githubId": 90001, "handle": "fictional-ada-renamed", "communityCommitCount": 2, "earnedTier": "base"}
+        ],
+        "unresolvedAttributions": 0
+      }
+    },
+    {
+      "name": "one incomplete repository makes every count unknown",
+      "input": {
+        "now": "2026-01-10T00:00:00.000Z",
+        "linkedRepositoryIds": [21, 22],
+        "automationAccountIds": [],
+        "repositories": [
+          { "id": 21, "scan": "complete", "scannedAt": "2026-01-09T12:00:00.000Z", "commits": [
+            {"sha": "0000000000000000000000000000000000000001", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}]}
+          ] },
+          { "id": 22, "scan": "incomplete", "scannedAt": "2026-01-09T12:00:00.000Z", "commits": [
+            {"sha": "0000000000000000000000000000000000000002", "authors": [{"githubId": 90002, "login": "fictional-bo", "accountType": "User"}]}
+          ] }
+        ],
+        "earnedTiers": [{"githubId": 90001, "tier": "base"}]
+      },
+      "expected": {
+        "status": "partial",
+        "people": [
+          {"githubId": 90001, "handle": "fictional-ada", "communityCommitCount": null, "earnedTier": "base"},
+          {"githubId": 90002, "handle": "fictional-bo", "communityCommitCount": null, "earnedTier": "unknown"}
+        ],
+        "unresolvedAttributions": 0
+      }
+    },
+    {
+      "name": "a newly linked repository without a scan makes counts unknown",
+      "input": {
+        "now": "2026-01-10T00:00:00.000Z",
+        "linkedRepositoryIds": [21, 23],
+        "automationAccountIds": [],
+        "repositories": [
+          { "id": 21, "scan": "complete", "scannedAt": "2026-01-09T12:00:00.000Z", "commits": [
+            {"sha": "0000000000000000000000000000000000000001", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}]}
+          ] }
+        ],
+        "earnedTiers": []
+      },
+      "expected": {
+        "status": "partial",
+        "people": [
+          {"githubId": 90001, "handle": "fictional-ada", "communityCommitCount": null, "earnedTier": "unknown"}
+        ],
+        "unresolvedAttributions": 0
+      }
+    },
+    {
+      "name": "a snapshot older than 48 hours is stale",
+      "input": {
+        "now": "2026-01-10T00:00:00.000Z",
+        "linkedRepositoryIds": [21],
+        "automationAccountIds": [],
+        "repositories": [
+          { "id": 21, "scan": "complete", "scannedAt": "2026-01-07T00:00:00.000Z", "commits": [
+            {"sha": "0000000000000000000000000000000000000001", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}]}
+          ] }
+        ],
+        "earnedTiers": [{"githubId": 90001, "tier": "base"}]
+      },
+      "expected": {
+        "status": "stale",
+        "people": [
+          {"githubId": 90001, "handle": "fictional-ada", "communityCommitCount": null, "earnedTier": "base"}
+        ],
+        "unresolvedAttributions": 0
+      }
+    },
+    {
+      "name": "a complete scan with no eligible commits is a known empty community",
+      "input": {
+        "now": "2026-01-10T00:00:00.000Z",
+        "linkedRepositoryIds": [21],
+        "automationAccountIds": [],
+        "repositories": [
+          { "id": 21, "scan": "complete", "scannedAt": "2026-01-09T12:00:00.000Z", "commits": [] }
+        ],
+        "earnedTiers": []
+      },
+      "expected": {
+        "status": "complete",
+        "people": [],
+        "unresolvedAttributions": 0
+      }
+    },
+    {
+      "name": "a community that was never scanned is unavailable, not empty",
+      "input": {
+        "now": "2026-01-10T00:00:00.000Z",
+        "linkedRepositoryIds": [21],
+        "automationAccountIds": [],
+        "repositories": [
+          { "id": 21, "scan": "incomplete", "scannedAt": null, "commits": [] }
+        ],
+        "earnedTiers": []
+      },
+      "expected": {
+        "status": "unavailable",
+        "people": [],
+        "unresolvedAttributions": 0
+      }
+    },
+    {
+      "name": "ten linked repositories with one shared history",
+      "input": {
+        "now": "2026-01-10T00:00:00.000Z",
+        "linkedRepositoryIds": [21, 22, 23, 24, 25, 26, 27, 28, 29, 30],
+        "automationAccountIds": [],
+        "repositories": [
+          { "id": 21, "scan": "complete", "scannedAt": "2026-01-09T12:00:00.000Z", "commits": [
+            {"sha": "0000000000000000000000000000000000000001", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}]},
+            {"sha": "0000000000000000000000000000000000000079", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}]}
+          ] },
+          { "id": 22, "scan": "complete", "scannedAt": "2026-01-09T12:00:00.000Z", "commits": [
+            {"sha": "0000000000000000000000000000000000000001", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}]},
+            {"sha": "000000000000000000000000000000000000007a", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}]}
+          ] },
+          { "id": 23, "scan": "complete", "scannedAt": "2026-01-09T12:00:00.000Z", "commits": [
+            {"sha": "0000000000000000000000000000000000000001", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}]},
+            {"sha": "000000000000000000000000000000000000007b", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}]}
+          ] },
+          { "id": 24, "scan": "complete", "scannedAt": "2026-01-09T12:00:00.000Z", "commits": [
+            {"sha": "0000000000000000000000000000000000000001", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}]},
+            {"sha": "000000000000000000000000000000000000007c", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}]}
+          ] },
+          { "id": 25, "scan": "complete", "scannedAt": "2026-01-09T12:00:00.000Z", "commits": [
+            {"sha": "0000000000000000000000000000000000000001", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}]},
+            {"sha": "000000000000000000000000000000000000007d", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}]}
+          ] },
+          { "id": 26, "scan": "complete", "scannedAt": "2026-01-09T12:00:00.000Z", "commits": [
+            {"sha": "0000000000000000000000000000000000000001", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}]},
+            {"sha": "000000000000000000000000000000000000007e", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}]}
+          ] },
+          { "id": 27, "scan": "complete", "scannedAt": "2026-01-09T12:00:00.000Z", "commits": [
+            {"sha": "0000000000000000000000000000000000000001", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}]},
+            {"sha": "000000000000000000000000000000000000007f", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}]}
+          ] },
+          { "id": 28, "scan": "complete", "scannedAt": "2026-01-09T12:00:00.000Z", "commits": [
+            {"sha": "0000000000000000000000000000000000000001", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}]},
+            {"sha": "0000000000000000000000000000000000000080", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}]}
+          ] },
+          { "id": 29, "scan": "complete", "scannedAt": "2026-01-09T12:00:00.000Z", "commits": [
+            {"sha": "0000000000000000000000000000000000000001", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}]},
+            {"sha": "0000000000000000000000000000000000000081", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}]}
+          ] },
+          { "id": 30, "scan": "complete", "scannedAt": "2026-01-09T12:00:00.000Z", "commits": [
+            {"sha": "0000000000000000000000000000000000000001", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}]},
+            {"sha": "0000000000000000000000000000000000000082", "authors": [{"githubId": 90001, "login": "fictional-ada", "accountType": "User"}]}
+          ] }
+        ],
+        "earnedTiers": []
+      },
+      "expected": {
+        "status": "complete",
+        "people": [
+          {"githubId": 90001, "handle": "fictional-ada", "communityCommitCount": 11, "earnedTier": "accessory"}
+        ],
+        "unresolvedAttributions": 0
+      }
+    }
+  ]
+}
