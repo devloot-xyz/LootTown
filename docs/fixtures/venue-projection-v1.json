@@ -1,0 +1,423 @@
+{
+  "fixtureVersion": 1,
+  "notice": "Strictly fictional community, repository, and person IDs and handles. Never resolve them against GitHub or DevLoot. Each scenario input is the post-attribution aggregate a future upstream snapshot builder would receive; expected describes the first projection page. No cursor secret is stored here; tests supply their own.",
+  "policyVersion": "attribution-policy-v1",
+  "scenarios": [
+    {
+      "expected": {
+        "counts": "numbers",
+        "peopleIds": [
+          930001,
+          930002
+        ],
+        "state": "complete",
+        "totalPeople": 2
+      },
+      "given": "One person contributes to two linked repositories that share mirrored history. The input count is already the deduplicated community aggregate (7 unique SHAs), never a per-repo sum.",
+      "input": {
+        "community": {
+          "id": 9101,
+          "name": "Fixture Harbor"
+        },
+        "coverage": {
+          "excluded": {
+            "aiAgents": 0,
+            "bots": 0,
+            "unlinked": 0
+          },
+          "lastSyncedAt": "2026-12-20T00:00:00.000Z",
+          "reasons": [],
+          "state": "complete",
+          "syncGeneration": 4
+        },
+        "people": [
+          {
+            "communityCommitCount": 7,
+            "eligible": true,
+            "githubId": 930001,
+            "handle": "fixture-ada"
+          },
+          {
+            "communityCommitCount": 1,
+            "eligible": true,
+            "githubId": 930002,
+            "handle": "fixture-ben"
+          }
+        ],
+        "repositories": [
+          {
+            "id": 9201,
+            "slug": "fixture-org/harbor-core",
+            "visibility": "public"
+          },
+          {
+            "id": 9202,
+            "slug": "fixture-org/harbor-mirror",
+            "visibility": "public"
+          }
+        ]
+      },
+      "name": "shared-repository-overlap-deduplicated"
+    },
+    {
+      "expected": {
+        "counts": "numbers",
+        "peopleIds": [
+          930011
+        ],
+        "state": "complete",
+        "totalPeople": 1
+      },
+      "given": "Bots, an AI-agent account, and unlinked authors were excluded by attribution-policy-v1. Only counts are published, never their identities; an ineligible row in the input is dropped, not listed.",
+      "input": {
+        "community": {
+          "id": 9102,
+          "name": "Fixture Botany"
+        },
+        "coverage": {
+          "excluded": {
+            "aiAgents": 1,
+            "bots": 3,
+            "unlinked": 2
+          },
+          "lastSyncedAt": "2026-12-20T00:00:00.000Z",
+          "reasons": [],
+          "state": "complete",
+          "syncGeneration": 2
+        },
+        "people": [
+          {
+            "communityCommitCount": 12,
+            "eligible": true,
+            "githubId": 930011,
+            "handle": "fixture-cleo"
+          },
+          {
+            "communityCommitCount": 99,
+            "eligible": false,
+            "githubId": 930012,
+            "handle": "fixture-dependabot-like"
+          }
+        ],
+        "repositories": [
+          {
+            "id": 9211,
+            "slug": "fixture-org/botany",
+            "visibility": "public"
+          }
+        ]
+      },
+      "name": "bot-unlinked-and-ai-agent-excluded"
+    },
+    {
+      "expected": {
+        "counts": "none",
+        "peopleIds": [],
+        "state": "empty",
+        "totalPeople": 0
+      },
+      "given": "No linked repositories. This is empty, not a complete zero: no people claim and no sync timestamp.",
+      "input": {
+        "community": {
+          "id": 9103,
+          "name": "Fixture Empty Lot"
+        },
+        "coverage": {
+          "excluded": {
+            "aiAgents": 0,
+            "bots": 0,
+            "unlinked": 0
+          },
+          "lastSyncedAt": null,
+          "reasons": [
+            "no-linked-repositories"
+          ],
+          "state": "empty",
+          "syncGeneration": 0
+        },
+        "people": [],
+        "repositories": []
+      },
+      "name": "empty-community-no-repositories"
+    },
+    {
+      "expected": {
+        "counts": "none",
+        "peopleIds": [],
+        "state": "complete",
+        "totalPeople": 0
+      },
+      "given": "Linked repositories were fully scanned and nobody eligible contributed. Unlike empty, this zero is definitive.",
+      "input": {
+        "community": {
+          "id": 9104,
+          "name": "Fixture Quiet Hall"
+        },
+        "coverage": {
+          "excluded": {
+            "aiAgents": 0,
+            "bots": 1,
+            "unlinked": 0
+          },
+          "lastSyncedAt": "2026-12-20T00:00:00.000Z",
+          "reasons": [],
+          "state": "complete",
+          "syncGeneration": 1
+        },
+        "people": [],
+        "repositories": [
+          {
+            "id": 9221,
+            "slug": "fixture-org/quiet-hall",
+            "visibility": "public"
+          }
+        ]
+      },
+      "name": "complete-scan-zero-people-is-a-real-zero"
+    },
+    {
+      "expected": {
+        "counts": "null",
+        "peopleIds": [
+          930021
+        ],
+        "state": "partial",
+        "totalPeople": 1
+      },
+      "given": "One repository is rate-limited. People are listed with null counts even though the input still carries last-known numbers; the projector nullifies them.",
+      "input": {
+        "community": {
+          "id": 9105,
+          "name": "Fixture Partial Pier"
+        },
+        "coverage": {
+          "excluded": {
+            "aiAgents": 0,
+            "bots": 0,
+            "unlinked": 1
+          },
+          "lastSyncedAt": "2026-12-19T00:00:00.000Z",
+          "reasons": [
+            "provider-rate-limited:9232"
+          ],
+          "state": "partial",
+          "syncGeneration": 7
+        },
+        "people": [
+          {
+            "communityCommitCount": 44,
+            "eligible": true,
+            "githubId": 930021,
+            "handle": "fixture-dana"
+          }
+        ],
+        "repositories": [
+          {
+            "id": 9231,
+            "slug": "fixture-org/pier-a",
+            "visibility": "public"
+          },
+          {
+            "id": 9232,
+            "slug": "fixture-org/pier-b",
+            "visibility": "public"
+          }
+        ]
+      },
+      "name": "partial-sync-null-not-zero"
+    },
+    {
+      "expected": {
+        "counts": "null",
+        "peopleIds": [
+          930031
+        ],
+        "state": "stale",
+        "totalPeople": 1
+      },
+      "given": "The last complete scan is older than the 48-hour stale window, so counts degrade to null with a named reason.",
+      "input": {
+        "community": {
+          "id": 9106,
+          "name": "Fixture Stale Arcade"
+        },
+        "coverage": {
+          "excluded": {
+            "aiAgents": 0,
+            "bots": 0,
+            "unlinked": 0
+          },
+          "lastSyncedAt": "2026-12-15T00:00:00.000Z",
+          "reasons": [
+            "stale:9241:120h"
+          ],
+          "state": "stale",
+          "syncGeneration": 3
+        },
+        "people": [
+          {
+            "communityCommitCount": 250,
+            "eligible": true,
+            "githubId": 930031,
+            "handle": "fixture-eli"
+          }
+        ],
+        "repositories": [
+          {
+            "id": 9241,
+            "slug": "fixture-org/arcade",
+            "visibility": "public"
+          }
+        ]
+      },
+      "name": "stale-sync-null-counts"
+    },
+    {
+      "expected": {
+        "counts": "none",
+        "peopleIds": [],
+        "state": "error",
+        "totalPeople": 0
+      },
+      "given": "Every linked repository errored. The page exists and says so, but lists nobody and reports totalPeople 0 as 'no claim', distinguishable from a complete zero by state.",
+      "input": {
+        "community": {
+          "id": 9107,
+          "name": "Fixture Error Annex"
+        },
+        "coverage": {
+          "excluded": {
+            "aiAgents": 0,
+            "bots": 0,
+            "unlinked": 0
+          },
+          "lastSyncedAt": null,
+          "reasons": [
+            "provider-error:9251"
+          ],
+          "state": "error",
+          "syncGeneration": 9
+        },
+        "people": [
+          {
+            "communityCommitCount": 5,
+            "eligible": true,
+            "githubId": 930041,
+            "handle": "fixture-fay"
+          }
+        ],
+        "repositories": [
+          {
+            "id": 9251,
+            "slug": "fixture-org/annex",
+            "visibility": "public"
+          }
+        ]
+      },
+      "name": "provider-error-no-people-claim"
+    },
+    {
+      "expected": {
+        "counts": "numbers",
+        "peopleIds": [
+          930051,
+          930052,
+          930053
+        ],
+        "state": "complete",
+        "totalPeople": 3
+      },
+      "given": "The DevLoot community cap of 10 linked repositories, all public, with one person appearing across the set exactly once.",
+      "input": {
+        "community": {
+          "id": 9108,
+          "name": "Fixture Ten Towers"
+        },
+        "coverage": {
+          "excluded": {
+            "aiAgents": 0,
+            "bots": 2,
+            "unlinked": 4
+          },
+          "lastSyncedAt": "2026-12-20T00:00:00.000Z",
+          "reasons": [],
+          "state": "complete",
+          "syncGeneration": 12
+        },
+        "people": [
+          {
+            "communityCommitCount": 1000,
+            "eligible": true,
+            "githubId": 930051,
+            "handle": "fixture-gus"
+          },
+          {
+            "communityCommitCount": 9,
+            "eligible": true,
+            "githubId": 930052,
+            "handle": "fixture-hana"
+          },
+          {
+            "communityCommitCount": 10,
+            "eligible": true,
+            "githubId": 930053,
+            "handle": "fixture-ivo"
+          }
+        ],
+        "repositories": [
+          {
+            "id": 9261,
+            "slug": "fixture-org/tower-01",
+            "visibility": "public"
+          },
+          {
+            "id": 9262,
+            "slug": "fixture-org/tower-02",
+            "visibility": "public"
+          },
+          {
+            "id": 9263,
+            "slug": "fixture-org/tower-03",
+            "visibility": "public"
+          },
+          {
+            "id": 9264,
+            "slug": "fixture-org/tower-04",
+            "visibility": "public"
+          },
+          {
+            "id": 9265,
+            "slug": "fixture-org/tower-05",
+            "visibility": "public"
+          },
+          {
+            "id": 9266,
+            "slug": "fixture-org/tower-06",
+            "visibility": "public"
+          },
+          {
+            "id": 9267,
+            "slug": "fixture-org/tower-07",
+            "visibility": "public"
+          },
+          {
+            "id": 9268,
+            "slug": "fixture-org/tower-08",
+            "visibility": "public"
+          },
+          {
+            "id": 9269,
+            "slug": "fixture-org/tower-09",
+            "visibility": "public"
+          },
+          {
+            "id": 9270,
+            "slug": "fixture-org/tower-10",
+            "visibility": "public"
+          }
+        ]
+      },
+      "name": "ten-linked-repositories-at-the-cap"
+    }
+  ]
+}
