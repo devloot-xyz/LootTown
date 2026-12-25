@@ -16,6 +16,8 @@ One real person receives one character per community after deduplicating linked 
 
 Body variation stays around 10%; most progression is clothing and accessories. Inactivity never removes a band. Counts are a visual participation signal, **not a measure of quality or a person's total value**. Unknown attribution is displayed as unknown, never as zero or a lower band.
 
+Contributor identity, commit attribution, and coverage semantics are specified in [attribution-policy.md](attribution-policy.md) (`attribution-policy-v1`, issue #3).
+
 ## Proposed and unresolved
 
 [River Rooms v1](art/river-rooms-v1/README.md) is an art-direction candidate for maintainer review. It includes the map, club, concert hall and proposed venue-size examples.
